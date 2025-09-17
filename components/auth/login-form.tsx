@@ -61,7 +61,7 @@ export function LoginForm() {
           const dashboardPath = getRoleBasedDashboard(userRole)
           console.log("[v0] Redirecting to dashboard:", dashboardPath)
 
-          window.location.href = dashboardPath
+          router.push(dashboardPath)
         }, 500) // Reduced delay for faster redirect
       }
     } else {
@@ -95,7 +95,7 @@ export function LoginForm() {
         const dashboardPath = getRoleBasedDashboard(finalUserRole)
         console.log("[v0] Redirecting to dashboard:", dashboardPath)
 
-        window.location.href = dashboardPath
+        router.push(dashboardPath)
       }, 500) // Reduced delay for faster redirect
     } else {
       setError("Verification failed. Please try again.")
@@ -151,9 +151,7 @@ export function LoginForm() {
             Sign In
           </Button>
         </form>
-        <div className="mt-4 text-sm text-muted-foreground text-center">
-          <p>Connect to your Spring Boot backend at:</p>
-          <p className="font-mono text-xs">NEXT_PUBLIC_API_URL=http://localhost:8080/api</p>
+        <div className="mt-4 text-sm text-muted-foreground text-center"> 
         </div>
       </CardContent>
     </Card>
